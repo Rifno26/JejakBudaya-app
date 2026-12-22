@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F8FA"
+    android:orientation="vertical">
+
+    <!-- ===== Header Dashboard Administrator ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1C2127"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp">
+
+        <!-- Lencana Ikon Admin -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            app:cardBackgroundColor="#FF5E1E"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Ikon Dashboard Administrator"
+                android:padding="8dp"
+                android:src="@drawable/ic_admin_shield" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Judul & Subjudul Dashboard -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Dashboard Administrator"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Manajemen Konten &amp; Verifikasi"
+                android:textColor="#9CA3AF"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Tombol Keluar (Proporsional agar tidak terpotong) -->
+        <Button
+            android:id="@+id/btnAdminKeluar"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:backgroundTint="#FEF2F2"
+            android:drawableStart="@drawable/ic_logout_door"
+            android:drawablePadding="4dp"
+            android:insetTop="4dp"
+            android:insetBottom="4dp"
+            android:minWidth="0dp"
+            android:minHeight="48dp"
+            android:paddingHorizontal="10dp"
+            android:text="Keluar"
+            android:textAllCaps="false"
+            android:textColor="#DC2626"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:cornerRadius="14dp" />
+    </LinearLayout>
+
+    <!-- ===== Kartu Empat Menu Navigasi Admin (Grid 2x2 Berikon Atas) ===== -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginTop="12dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="3dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <!-- Baris 1: Kelola Lokasi & Kelola Soal Kuis -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnAdminLokasi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#FFF3EC"
+                    android:drawableTop="@drawable/ic_admin_lokasi"
+                    android:drawablePadding="4dp"
+                    android:gravity="center"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:lineSpacingExtra="1dp"
+                    android:maxLines="2"
+                    android:minWidth="0dp"
+                    android:minHeight="62dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="8dp"
+                    android:text="Kelola Lokasi"
+                    android:textAllCaps="false"
+                    android:textColor="#1C2127"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="14dp" />
+
+                <Button
+                    android:id="@+id/btnAdminSoal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#FFF3EC"
+                    android:drawableTop="@drawable/ic_admin_kuis"
+                    android:drawablePadding="4dp"
+                    android:gravity="center"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:lineSpacingExtra="1dp"
+                    android:maxLines="2"
+                    android:minWidth="0dp"
+                    android:minHeight="62dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="8dp"
+                    android:text="Kelola Soal Kuis"
+                    android:textAllCaps="false"
+                    android:textColor="#1C2127"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="14dp" />
+            </LinearLayout>
+
+            <!-- Baris 2: Kelola Kartu Budaya & Verifikasi Kunjungan -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnAdminKartu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#FFF3EC"
+                    android:drawableTop="@drawable/ic_admin_kartu"
+                    android:drawablePadding="4dp"
+                    android:gravity="center"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:lineSpacingExtra="1dp"
+                    android:maxLines="2"
+                    android:minWidth="0dp"
+                    android:minHeight="62dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="8dp"
+                    android:text="Kelola Kartu Budaya"
+                    android:textAllCaps="false"
+                    android:textColor="#1C2127"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="14dp" />
+
+                <Button
+                    android:id="@+id/btnAdminVerifikasi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#FFF3EC"
+                    android:drawableTop="@drawable/ic_admin_verifikasi"
+                    android:drawablePadding="4dp"
+                    android:gravity="center"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:lineSpacingExtra="1dp"
+                    android:maxLines="2"
+                    android:minWidth="0dp"
+                    android:minHeight="62dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="8dp"
+                    android:text="Verifikasi Kunjungan"
+                    android:textAllCaps="false"
+                    android:textColor="#1C2127"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="14dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- ===== Tempat Fragment Admin Ditampilkan ===== -->
+    <FrameLayout
+        android:id="@+id/adminContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1" />
+</LinearLayout>

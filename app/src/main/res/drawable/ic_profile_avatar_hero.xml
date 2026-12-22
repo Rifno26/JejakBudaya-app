@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Lingkaran Latar Persik Lembut -->
+    <path
+        android:fillColor="#FFF3EC"
+        android:pathData="M32,2A30,30 0 1,0 32,62A30,30 0 1,0 32,2Z" />
+    <!-- Siluet Kepala & Bahu -->
+    <path
+        android:fillColor="#FF5E1E"
+        android:pathData="M32,16c-5.52,0 -10,4.48 -10,10s4.48,10 10,10 10,-4.48 10,-10 -4.48,-10 -10,-10zM32,40c-8.84,0 -16,4.48 -16,10v2c4.42,4.91 9.95,8 16,8s11.58,-3.09 16,-8v-2c0,-5.52 -7.16,-10 -16,-10z" />
+</vector>

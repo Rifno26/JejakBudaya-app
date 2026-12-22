@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="btnBeranda" type="id" />
+    <item name="btnPeta" type="id" />
+    <item name="btnRute" type="id" />
+</resources>
