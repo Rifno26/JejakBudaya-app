@@ -21,8 +21,13 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
+import android.widget.Toast;
 import com.example.jejakbudaya.R;
 import com.example.jejakbudaya.network.Api;
+import com.example.jejakbudaya.network.SessionManager;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -85,6 +90,8 @@ public class PasangkanBudayaFragment extends Fragment {
     private int skor, langkah, kombo, pasanganCocok;
     private long sisaMs;
     private boolean mulai, selesai, terkunci, dariServer;
+    private SessionManager session;
+    private boolean skorTerkirim;
 
     private CountDownTimer timer;
     private MediaPlayer suara;
@@ -132,6 +139,7 @@ public class PasangkanBudayaFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        session = new SessionManager(requireContext());
         tvSkor = view.findViewById(R.id.tvSkorMemori);
         tvLangkah = view.findViewById(R.id.tvLangkahMemori);
         tvWaktu = view.findViewById(R.id.tvWaktuMemori);
@@ -314,6 +322,7 @@ public class PasangkanBudayaFragment extends Fragment {
         mulai = false;
         selesai = false;
         terkunci = false;
+        skorTerkirim = false;
 
         bangunGrid();
         tvInfo.setText("Ketuk kartu untuk membalik. Timer mulai di kartu pertama.");
@@ -469,6 +478,8 @@ public class PasangkanBudayaFragment extends Fragment {
         if (rekorBaru) simpanHighScore(skor);
         perbaruiStatus();
 
+        if (!skorTerkirim) kirimSkor();
+
         String judul = menang ? "Semua pasangan ditemukan!" : "Waktu habis";
         String pesan = "Skor: " + skor
                 + (menang ? " (termasuk bonus waktu " + bonus + ")" : "")
@@ -541,6 +552,29 @@ public class PasangkanBudayaFragment extends Fragment {
 
     private void simpanHighScore(int nilai) {
         pref().edit().putInt("high", nilai).apply();
+    }
+
+    private void kirimSkor() {
+        Map<String, String> p = new HashMap<>();
+        p.put("id_pengguna", String.valueOf(session.getId()));
+        p.put("skor", String.valueOf(skor));
+        Api.post(requireContext(), "simpan_hasil_kuis.php", p, 10000, new Api.Callback() {
+            @Override
+            public void onSukses(JSONObject json) {
+                skorTerkirim = true;
+            }
+
+            @Override
+            public void onDitolak(String pesan) {
+                if (getView() != null) {
+                    Toast.makeText(requireContext(), pesan, Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onGagal(String pesan) {
+            }
+        });
     }
 
     // ===================== PEMBARUAN TEKS =====================
