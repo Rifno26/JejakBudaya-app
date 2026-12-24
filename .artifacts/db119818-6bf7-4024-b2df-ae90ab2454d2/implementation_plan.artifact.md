@@ -1,24 +1,26 @@
-# Sinkronisasi Skor Game "Pasangkan Budaya" ke Riwayat Skor Kuis
+# Perbaikan Tampilan Beranda: Scroll RecyclerView di Portrait & Optimasi Landscape
 
 ## Problem
-Currently, the "Pasangkan Budaya" (card matching game) in `PasangkanBudayaFragment` saves scores only to local `SharedPreferences` (`pasangkan_budaya`), but does not submit them to the backend server via `simpan_hasil_kuis.php`. As a result, scores achieved in "Pasangkan Budaya" do not appear in `RiwayatKuisFragment` (Riwayat Skor Kuis).
+Setelah perubahan sebelumnya yang membungkus `fragment_beranda.xml` dengan `ScrollView` dan menonaktifkan *nested scrolling* RecyclerView:
+1. Di mode **Portrait**, daftar destinasi dan UMKM (`rvLokasi`) tidak dapat digeser (*scroll*) dengan benar dan gambar kartu terpotong.
+2. Di mode **Landscape**, ruang vertikal terbatas membuat daftar perlu dapat digeser.
 
 ## Proposed Changes
 
-### `com.example.jejakbudaya.fragment`
+### 1. Layout Portrait (`com.example.jejakbudaya`)
+#### [MODIFY] [fragment_beranda.xml](file:///C:/Users/LENOVO/AndroidStudioProjects/Jejakbudaya/app/src/main/res/layout/fragment_beranda.xml)
+- Kembalikan struktur root ke `LinearLayout` dengan `layout_height="match_parent"`.
+- Kembalikan `RecyclerView` (`rvLokasi`) ke `layout_height="0dp"` dan `layout_weight="1"`. Ini memastikan `RecyclerView` memiliki mekanisme *scroll* mandiri yang sangat mulus dan tidak memotong gambar di mode potret.
 
-#### [MODIFY] [PasangkanBudayaFragment.java](file:///C:/Users/LENOVO/AndroidStudioProjects/Jejakbudaya/app/src/main/java/com/example/jejakbudaya/fragment/PasangkanBudayaFragment.java)
-- Add `SessionManager session;` and `boolean skorTerkirim;` fields.
-- Initialize `session = new SessionManager(requireContext());` in `onViewCreated`.
-- Reset `skorTerkirim = false;` in `mulaiPermainan()`.
-- Add `kirimSkor()` method to send the score to `"simpan_hasil_kuis.php"` via `Api.post`, matching `KuisFragment.java`.
-- Call `kirimSkor()` inside `selesaiGame(boolean menang)` when the game finishes.
+### 2. Layout Landscape (`com.example.jejakbudaya`)
+#### [NEW] [fragment_beranda.xml (land)](file:///C:/Users/LENOVO/AndroidStudioProjects/Jejakbudaya/app/src/main/res/layout-land/fragment_beranda.xml)
+- Buat versi khusus landscape dengan `ScrollView` sebagai root, header yang lebih ringkas, dan tinggi RecyclerView yang responsif sehingga dapat di-scroll di layar lanskap.
 
 ## Verification Plan
 
 ### Automated Tests
-- Build project using Gradle (`:app:assembleDebug`) to ensure no compilation errors.
+- Build project using Gradle (`:app:assembleDebug`) to ensure no layout resource compilation errors.
 
 ### Manual Verification
-- Play a round of "Pasangkan Budaya" until completion.
-- Open "Riwayat Skor Kuis" to verify that the score achieved in "Pasangkan Budaya" is successfully listed in the history.
+- Jalankan aplikasi di mode potret (*portrait*): pastikan daftar destinasi/UMKM dapat di-scroll dengan mulus dan gambar tampil utuh.
+- Putar ke mode lanskap (*landscape*): pastikan tampilan beranda menyesuaikan dengan baik.

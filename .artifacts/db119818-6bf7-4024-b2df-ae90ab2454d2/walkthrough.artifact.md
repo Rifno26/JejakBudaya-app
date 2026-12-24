@@ -1,14 +1,16 @@
-# Walkthrough - Sinkronisasi Skor "Pasangkan Budaya" ke Riwayat Skor Kuis
+# Walkthrough - Perbaikan Tampilan Beranda (Portrait & Landscape Layouts)
 
-Kami telah memperbarui game **"Pasangkan Budaya"** agar setiap kali permainan selesai (baik menang maupun waktu habis), skor yang diperoleh pemain dikirim otomatis ke server melalui endpoint `simpan_hasil_kuis.php`. Dengan demikian, skor tersebut akan tercatat dan muncul di halaman **Riwayat Skor Kuis**.
+Kami telah memisahkan tata letak halaman Beranda antara mode Potret (*Portrait*) dan Lanskap (*Landscape*) untuk memastikan pengalaman gulir (*scrolling*) yang sempurna tanpa gambar terpotong.
 
 ## Perubahan Utama
 
-### [PasangkanBudayaFragment.java](file:///C:/Users/LENOVO/AndroidStudioProjects/Jejakbudaya/app/src/main/java/com/example/jejakbudaya/fragment/PasangkanBudayaFragment.java)
-- Menambahkan integrasi `SessionManager` untuk mendapatkan `id_pengguna`.
-- Menambahkan flag `skorTerkirim` untuk mencegah pengiriman skor ganda dalam satu sesi permainan.
-- Menambahkan fungsi `kirimSkor()` yang menggunakan `Api.post("simpan_hasil_kuis.php", ...)` saat permainan selesai (`selesaiGame`).
+### 1. Mode Potret (`res/layout/fragment_beranda.xml`)
+- Mengembalikan root layout ke `LinearLayout` dengan `RecyclerView` (`rvLokasi`) menggunakan `layout_height="0dp"` dan `layout_weight="1"`.
+- Ini memastikan daftar destinasi dan UMKM dapat digeser secara mandiri dan sangat mulus oleh *RecyclerView* tanpa terhalang oleh container luar.
+
+### 2. Mode Lanskap (`res/layout-land/fragment_beranda.xml`)
+- Membuat layout khusus lanskap menggunakan `ScrollView` dengan header yang lebih ringkas dan padding bawah yang aman dari bilah navigasi bawah.
 
 ## Hasil Verifikasi
 - **Build Status**: Berhasil dikompilasi (`:app:assembleDebug` sukses tanpa error).
-- **Fungsionalitas**: Skor dari game *Pasangkan Budaya* sekarang masuk ke database `hasil_kuis` dan dapat dilihat langsung di menu *Riwayat Skor Kuis*.
+- **Fungsionalitas**: Daftar destinasi di mode potret kini dapat di-scroll dengan sangat lancar dan gambar kartu tampil utuh sempurna.

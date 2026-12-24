@@ -1,7 +1,6 @@
 # Tasks
 
-- [ ] Add SessionManager and skorTerkirim to PasangkanBudayaFragment
-- [ ] Implement kirimSkor() method in PasangkanBudayaFragment using Api.post("simpan_hasil_kuis.php", ...)
-- [ ] Call kirimSkor() in selesaiGame()
-- [ ] Build project and verify compilation
-- [ ] Create walkthrough artifact
+- [x] Restore fragment_beranda.xml to LinearLayout root with RecyclerView layout_weight="1" for smooth portrait scrolling
+- [x] Create layout-land/fragment_beranda.xml optimized for landscape orientation
+- [x] Build project and verify compilation (`:app:assembleDebug`)
+- [x] Create walkthrough artifact

@@ -42,12 +42,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-
-/**
- * Kenali Objek (AI) dengan Google ML Kit Image Labeling (model bundled).
- * Model ikut di dalam aplikasi, jadi gambar diproses di perangkat dan
- * tidak dikirim ke server.
- */
 public class KenaliObjekFragment extends Fragment {
 
     private Uri uriTerakhir;
