@@ -24,4 +24,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "Jejakbudaya"
 include(":app")
-include(":belajarkotlin")
