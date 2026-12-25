@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="92dp"
+    android:height="92dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Lingkaran Latar Halus -->
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M48,6A42,42 0 1,0 48,90A42,42 0 1,0 48,6Z" />
+    <!-- Sudut Bingkai Scanner -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,36H20V24c0,-2.2 1.8,-4 4,-4h12v4H24V36zM76,36h-4V24H60v-4h12c2.2,0 4,1.8 4,4V36zM36,76H24c-2.2,0 -4,-1.8 -4,-4V60h4v12h12V76zM72,76H60v-4h12V60h4v12C76,74.2 74.2,76 72,76z" />
+    <!-- Objek Tengah (Lensa / Artefak) -->
+    <path
+        android:fillColor="#FFF3EC"
+        android:pathData="M48,33L61,48L48,63L35,48Z" />
+    <path
+        android:fillColor="#FF5E1E"
+        android:pathData="M48,48m-5,0a5,5 0 1,0 10,0a5,5 0 1,0 -10,0" />
+    <!-- Garis Laser Pemindai -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,46.5H78V49.5H18Z" />
+    <!-- Bintang Kilau AI -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M67,29l1.8,4.2L73,35l-4.2,1.8L67,41l-1.8,-4.2L61,35l4.2,-1.8z" />
+</vector>

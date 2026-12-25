@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="68dp"
+    android:height="68dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <!-- Lingkaran Luar Hijau Lembut -->
+    <path
+        android:fillColor="#DCFCE7"
+        android:pathData="M36,6A30,30 0 1,0 36,66A30,30 0 1,0 36,6Z" />
+    <!-- Lingkaran Dalam Hijau Sukses -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M36,14A22,22 0 1,0 36,58A22,22 0 1,0 36,14Z" />
+    <!-- Ikon Centang Putih -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32.4,44.2L24.8,36.6L27.6,33.8L32.4,38.6L44.4,26.6L47.2,29.4Z" />
+    <!-- Aksen Titik Perayaan -->
+    <path
+        android:fillColor="#FF5E1E"
+        android:pathData="M11,16m-2.5,0a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0" />
+    <path
+        android:fillColor="#FF8F40"
+        android:pathData="M61,18m-2,0a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M59,56m-2.5,0a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0" />
+</vector>

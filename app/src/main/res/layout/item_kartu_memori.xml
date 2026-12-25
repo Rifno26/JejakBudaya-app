@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <!-- Sisi depan kartu: foto (kartu gambar) -->
+    <ImageView
+        android:id="@+id/ivGambarKartu"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_kartu_buka_gambar"
+        android:clipToOutline="true"
+        android:importantForAccessibility="no"
+        android:padding="4dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <!-- Sisi depan kartu: nama (kartu teks) -->
+    <TextView
+        android:id="@+id/tvNamaKartu"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_kartu_buka_teks"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:lineSpacingExtra="1dp"
+        android:maxLines="3"
+        android:padding="6dp"
+        android:textColor="#1C2127"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Sisi belakang kartu (tertutup) -->
+    <TextView
+        android:id="@+id/tvTutupKartu"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_kartu_tutup"
+        android:gravity="center"
+        android:text="?"
+        android:textColor="#FFFFFF"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+</FrameLayout>

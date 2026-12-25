@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Folder Android/data/<package>/files/Pictures/ -->
+    <external-files-path name="foto_bukti" path="Pictures/" />
+</paths>

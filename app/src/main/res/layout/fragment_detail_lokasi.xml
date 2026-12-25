@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F5F7">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="104dp">
+
+            <!-- ===== 1. Hero Banner Full-Bleed + Smooth Dissolve ===== -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="276dp"
+                android:background="#262C35">
+
+                <ImageView
+                    android:id="@+id/ivHeroDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Foto lokasi budaya"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/foto_kampus_ust" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="84dp"
+                    android:layout_gravity="top"
+                    android:background="@drawable/bg_hero_top_scrim" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="112dp"
+                    android:layout_gravity="bottom"
+                    android:background="@drawable/bg_hero_bottom_dissolve" />
+
+                <!-- Baris Badge Frosted Glass Mengambang -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="14dp">
+
+                    <TextView
+                        android:id="@+id/tvJenisDetail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_glass_badge_light"
+                        android:paddingHorizontal="13dp"
+                        android:paddingVertical="5dp"
+                        android:textColor="#C4491A"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_glass_badge_dark"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="5dp"
+                        android:text="Jejak Lokasi"
+                        android:textColor="#FFFFFF"
+                        android:textSize="10.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- ===== Kontainer Kartu Utama ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-48dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp">
+
+                <!-- ===== 2. Kartu Kaca Transparan: Informasi Lokasi ===== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_glass_hero_card"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/tvNamaDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="-0.01"
+                        android:lineSpacingExtra="2dp"
+                        android:textColor="#181C21"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="3dp"
+                            android:layout_height="14dp"
+                            android:background="#DE5A26" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:letterSpacing="0.06"
+                            android:text="TENTANG LOKASI"
+                            android:textColor="#646E7C"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvDeskripsiDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="6dp"
+                        android:textColor="#47505E"
+                        android:textSize="14sp" />
+
+                    <!-- Pill Info Area Check-in -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:background="@drawable/bg_card_rounded"
+                        android:backgroundTint="#FFF5F0"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="11dp">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardBackgroundColor="#FFFFFF"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="Ikon Radius Lokasi"
+                                android:padding="8dp"
+                                android:src="@drawable/ic_radar_radius" />
+                        </androidx.cardview.widget.CardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:letterSpacing="0.06"
+                                android:text="AREA CHECK-IN"
+                                android:textColor="#C4491A"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvRadiusDetail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:textColor="#181C21"
+                                android:textSize="13.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ===== Bagian Produk UMKM (Tampil Otomatis saat Lokasi UMKM) ===== -->
+                <TextView
+                    android:id="@+id/tvJudulProduk"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_produk_header"
+                    android:drawableStart="@drawable/ic_umkm_store_bag"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="18dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="12dp"
+                    android:text="Produk UMKM"
+                    android:textColor="#181C21"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/containerProduk"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_produk_container"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="18dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="16dp"
+                    android:visibility="gone" />
+
+                <!-- Label Pengelompokan Media -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="10dp"
+                    android:letterSpacing="0.08"
+                    android:text="MEDIA CERITA"
+                    android:textColor="#646E7C"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <!-- ===== 3. Kartu Cerita Audio (Konsol Matte-Tonal) ===== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_soft_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            app:cardBackgroundColor="#FFF5F0"
+                            app:cardCornerRadius="14dp"
+                            app:cardElevation="0dp">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="Ikon Cerita Audio"
+                                android:padding="10dp"
+                                android:src="@drawable/ic_audio_headset" />
+                        </androidx.cardview.widget.CardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Cerita Audio"
+                                android:textColor="#181C21"
+                                android:textSize="15.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvJudulAudio"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="#646E7C"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- SeekBar & Waktu -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_audio_dock"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="8dp">
+
+                        <SeekBar
+                            android:id="@+id/seekBarAudio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:progressTint="#DE5A26"
+                            android:thumbTint="#262C35" />
+
+                        <TextView
+                            android:id="@+id/tvWaktuAudio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="end"
+                            android:text="00:00 / 00:00"
+                            android:textColor="#646E7C"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Konsol 4 Tombol Berikon Atas (Sejajar & Kalem) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_audio_dock"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:padding="5dp">
+
+                        <Button
+                            android:id="@+id/btnPlay"
+                            android:layout_width="0dp"
+                            android:layout_height="56dp"
+                            android:layout_marginEnd="5dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#DE5A26"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:maxLines="1"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:paddingHorizontal="2dp"
+                            android:paddingTop="7dp"
+                            android:paddingBottom="6dp"
+                            android:stateListAnimator="@null"
+                            android:text="Play"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="13dp"
+                            app:elevation="0dp"
+                            app:icon="@drawable/ic_ctrl_play"
+                            app:iconGravity="top"
+                            app:iconPadding="2dp"
+                            app:iconSize="17dp"
+                            app:iconTint="#FFFFFF"
+                            app:rippleColor="#33FFFFFF" />
+
+                        <Button
+                            android:id="@+id/btnPause"
+                            android:layout_width="0dp"
+                            android:layout_height="56dp"
+                            android:layout_marginEnd="5dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#FFFFFF"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:maxLines="1"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:paddingHorizontal="2dp"
+                            android:paddingTop="7dp"
+                            android:paddingBottom="6dp"
+                            android:stateListAnimator="@null"
+                            android:text="Pause"
+                            android:textAllCaps="false"
+                            android:textColor="#C4491A"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="13dp"
+                            app:elevation="0dp"
+                            app:icon="@drawable/ic_ctrl_pause"
+                            app:iconGravity="top"
+                            app:iconPadding="2dp"
+                            app:iconSize="17dp"
+                            app:iconTint="#C4491A"
+                            app:rippleColor="#1FDE5A26"
+                            app:strokeColor="#EED2C4"
+                            app:strokeWidth="1dp" />
+
+                        <Button
+                            android:id="@+id/btnStop"
+                            android:layout_width="0dp"
+                            android:layout_height="56dp"
+                            android:layout_marginEnd="5dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#FFFFFF"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:maxLines="1"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:paddingHorizontal="2dp"
+                            android:paddingTop="7dp"
+                            android:paddingBottom="6dp"
+                            android:stateListAnimator="@null"
+                            android:text="Stop"
+                            android:textAllCaps="false"
+                            android:textColor="#525B68"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="13dp"
+                            app:elevation="0dp"
+                            app:icon="@drawable/ic_ctrl_stop"
+                            app:iconGravity="top"
+                            app:iconPadding="2dp"
+                            app:iconSize="17dp"
+                            app:iconTint="#525B68"
+                            app:rippleColor="#1A47505E"
+                            app:strokeColor="#E2E5E9"
+                            app:strokeWidth="1dp" />
+
+                        <Button
+                            android:id="@+id/btnAudioBerikut"
+                            android:layout_width="0dp"
+                            android:layout_height="56dp"
+                            android:layout_weight="1.25"
+                            android:backgroundTint="#262C35"
+                            android:ellipsize="end"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:maxLines="1"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:paddingHorizontal="2dp"
+                            android:paddingTop="7dp"
+                            android:paddingBottom="6dp"
+                            android:stateListAnimator="@null"
+                            android:text="Berikutnya"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="13dp"
+                            app:elevation="0dp"
+                            app:icon="@drawable/ic_ctrl_next"
+                            app:iconGravity="top"
+                            app:iconPadding="2dp"
+                            app:iconSize="17dp"
+                            app:iconTint="#FFFFFF"
+                            app:rippleColor="#26FFFFFF" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ===== 4. Kartu Galeri Video ===== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_soft_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            app:cardBackgroundColor="#FFF5F0"
+                            app:cardCornerRadius="14dp"
+                            app:cardElevation="0dp">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="Ikon Video Lokasi"
+                                android:padding="10dp"
+                                android:src="@drawable/ic_video_play_badge" />
+                        </androidx.cardview.widget.CardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Video Dokumenter"
+                                android:textColor="#181C21"
+                                android:textSize="15.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvJudulVideo"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="#646E7C"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        app:cardBackgroundColor="#181C21"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp">
+
+                        <com.example.jejakbudaya.view.VideoViewKu
+                            android:id="@+id/videoView"
+                            android:layout_width="match_parent"
+                            android:layout_height="200dp" />
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Tombol Video Berikutnya (Tonal Outlined Ramping) -->
+                    <Button
+                        android:id="@+id/btnVideoBerikut"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="12dp"
+                        android:backgroundTint="#FFF9F6"
+                        android:insetTop="2dp"
+                        android:insetBottom="2dp"
+                        android:minHeight="48dp"
+                        android:stateListAnimator="@null"
+                        android:text="Video Berikutnya"
+                        android:textAllCaps="false"
+                        android:textColor="#C4491A"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="24dp"
+                        app:elevation="0dp"
+                        app:icon="@drawable/ic_ctrl_next"
+                        app:iconGravity="textEnd"
+                        app:iconPadding="6dp"
+                        app:iconSize="16dp"
+                        app:iconTint="#C4491A"
+                        app:rippleColor="#1FDE5A26"
+                        app:strokeColor="#EED2C4"
+                        app:strokeWidth="1dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ===== Bilah Mengambang Frosted Glass (Thumb Zone) ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_floating_bottom_glass"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="16dp">
+
+        <Button
+            android:id="@+id/btnCheckin"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:backgroundTint="#DE5A26"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:letterSpacing="0.01"
+            android:minHeight="48dp"
+            android:stateListAnimator="@null"
+            android:text="Check-in di Lokasi"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="14.5sp"
+            android:textStyle="bold"
+            app:cornerRadius="26dp"
+            app:elevation="0dp"
+            app:icon="@drawable/ic_checkin_pin"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconSize="18dp"
+            app:iconTint="#FFFFFF"
+            app:rippleColor="#33FFFFFF"
+            app:strokeColor="#33FFFFFF"
+            app:strokeWidth="1dp" />
+    </LinearLayout>
+</FrameLayout>
